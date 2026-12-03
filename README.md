@@ -21,7 +21,7 @@ ant -f aplicacion.xml verificar
 java -jar dist/aplicacion/herencia-persona.jar
 ```
 
-La compilación genera el JAR y verifica las operaciones de registro y el flujo de consola. GitHub Actions ejecuta el mismo proceso.
+La compilación genera el JAR y verifica las operaciones de registro y el flujo de consola. GitHub Actions ejecuta el mismo proceso y publica el JAR verificado al subir una etiqueta `vX.Y.Z`.
 
 ## Autor
 
