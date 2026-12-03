@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Herencia-POO.Persona" default="verificar" basedir=".">
+    <property name="aplicacion.dir" location="dist/aplicacion"/>
+    <property name="clases.dir" location="${aplicacion.dir}/clases"/>
+    <property name="pruebas.dir" location="${aplicacion.dir}/pruebas"/>
+    <property name="aplicacion.jar" location="${aplicacion.dir}/herencia-persona.jar"/>
+    <property name="clase.principal" value="pe.edu.upeu.aplicacion.Aplicacion"/>
+
+    <target name="compilar">
+        <delete dir="${clases.dir}"/>
+        <mkdir dir="${clases.dir}"/>
+        <javac srcdir="src" destdir="${clases.dir}" release="21" encoding="UTF-8"
+               includeantruntime="false" includes="pe/edu/upeu/aplicacion/*.java,pe/edu/upeu/models/*.java">
+            <compilerarg value="-Xlint:all"/>
+            <compilerarg value="-Werror"/>
+        </javac>
+    </target>
+
+    <target name="jar" depends="compilar">
+        <jar destfile="${aplicacion.jar}" basedir="${clases.dir}"
+             filesonly="true" modificationtime="2000-01-01T00:00:00Z">
+            <manifest>
+                <attribute name="Main-Class" value="${clase.principal}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="verificar" depends="jar">
+        <delete dir="${pruebas.dir}"/>
+        <mkdir dir="${pruebas.dir}"/>
+        <javac srcdir="pruebas" destdir="${pruebas.dir}" classpath="${aplicacion.jar}"
+               release="21" encoding="UTF-8" includeantruntime="false"/>
+        <java classname="pe.edu.upeu.aplicacion.PruebasAplicacion" fork="true" failonerror="true" timeout="15000">
+            <classpath>
+                <pathelement location="${aplicacion.jar}"/>
+                <pathelement location="${pruebas.dir}"/>
+            </classpath>
+        </java>
+        <java jar="${aplicacion.jar}" fork="true" failonerror="true" timeout="15000"
+              inputstring="3&#10;" outputproperty="salida.jar"/>
+        <fail message="El JAR ejecutable no respondió correctamente a la orden de salida.">
+            <condition>
+                <not><contains string="${salida.jar}" substring="Hasta luego."/></not>
+            </condition>
+        </fail>
+    </target>
+</project>

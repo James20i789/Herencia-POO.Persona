@@ -1,0 +1,37 @@
+name: Verificar Java
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Compilar, probar y empaquetar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compilar y ejecutar las pruebas
+        run: ant -f aplicacion.xml verificar
+      - name: Calcular SHA-256 del JAR
+        working-directory: dist/aplicacion
+        run: sha256sum herencia-persona.jar > SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: herencia-persona
+          path: |
+            dist/aplicacion/herencia-persona.jar
+            dist/aplicacion/SHA256SUMS.txt
+          if-no-files-found: error
