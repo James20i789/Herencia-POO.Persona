@@ -32,7 +32,7 @@ La compilación genera el JAR y verifica las operaciones de registro y el flujo 
     </td>
     <td valign="middle">
       <strong>James Rios</strong> · <code>@author JamesRios</code><br>
-      Programador en formación y autor de este ejercicio de laboratorio de programación orientada a objetos.<br><br>
+      Programador en formación | Autor | Práctica de laboratorio - POO .<br><br>
       <a href="https://github.com/James20i789">@James20i789</a> · <a href="https://www.instagram.com/jamechouu.rs__/">Instagram</a> · <a href="https://web.facebook.com/james.alfredo.3979489/">Facebook</a>
     </td>
   </tr>
